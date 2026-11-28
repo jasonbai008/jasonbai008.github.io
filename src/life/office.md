@@ -1,5 +1,9 @@
 # 日常办公
 
+## 下载 YouTube 视频
+
+[https://youtube.iiilab.com](https://youtube.iiilab.com/)
+
 ## 一键生成日报
 
 通过在桌面上新建`daily.bat`脚本，双击后可以把目标代码仓库当天各个分支的提交汇总到 txt 文件中。
