@@ -4,62 +4,35 @@
 DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 :::
 
-## 免费国家查询
-
-### 1. Country.is（最推荐，极简且开源）
-
-专门用于判断 IP 所属国家的开源免费接口，无须注册 Key，支持 HTTPS 和跨域。
-
-- **接口地址**：`https://api.country.is/`
-- **返回示例**：`{"ip": "66.249.79.69", "country": "US"}`
-
-```javascript
-fetch("https://api.country.is/")
-  .then((res) => res.json())
-  .then((data) => {
-    console.log("用户国家代码:", data.country); // 例如: "CN", "US", "JP"
-  })
-  .catch((err) => console.error("获取失败:", err));
-```
-
-_(注：如果需要城市或经纬度，可以加上参数 `?fields=city,location`)_
-
----
-
-### 2. Cloudflare Trace（最稳定，几乎无并发限制）
-
-利用 Cloudflare 的边缘节点接口，速度极快且不用担心第三方免费接口的额度限制。它返回的是纯文本，稍微截取一下即可。
-
-- **接口地址**：`https://www.cloudflare.com/cdn-cgi/trace`
-
-```javascript
-fetch("https://www.cloudflare.com/cdn-cgi/trace")
-  .then((res) => res.text())
-  .then((text) => {
-    // 使用正则提取 loc= 后面的两位国家代码
-    const match = text.match(/loc=([A-Z]{2})/);
-    const country = match ? match[1] : null;
-    console.log("用户国家代码:", country);
-  });
-```
-
 ## 免费部署网页
 
-### 1. **Github Pages** <Badge text="一般" type="error"/>
+### 1. **Github Pages** <Badge text="一般" type="tip"/>
 
-将网站代码托管到 Github 上的仓库里，开启 Pages 服务，即可实现免费的 https 网站。可惜**国内经常打不开**。
+将网站代码托管到 Github 仓库，开启 Pages 服务，即可实现免费的 https 网站。**微信内可直接打开**。
 
-### 2. **Cloudflare Pages** <Badge text="推荐" type="tip"/>
+### 2. **Netlify Pages** <Badge text="推荐" type="tip"/>
+
+注册登录 [Netlify](https://www.netlify.com/)，新建 Site，选择 GitHub，选择对应的仓库，点击 Deploy。**微信内可直接打开**。
+
+### 3. **Cloudflare Pages** <Badge text="推荐" type="tip"/>
 
 注册并登录 [Cloudflare](https://www.cloudflare-cn.com/)，新建 Pages，关联自己的 Github 仓库，仓库更新后，Pages 也会自动更新，非常方便。但需要**绑定自己的域名**，才能在国内顺利打开。
 
-### 3. **Netlify Pages** <Badge text="推荐" type="tip"/>
+## 免费登录认证
 
-注册登录 [Netlify](https://www.netlify.com/)，新建 Site，选择 GitHub，选择对应的仓库，点击 Deploy。由于国内网络封锁，**页面打开速度时快时慢**，总体还行，可以绑定自己的域名。
+### Clerk <Badge text="推荐" type="tip"/>
 
-### 4. **Deno Deploy** <Badge text="备选" type="warning"/>
+开箱即用的用户认证平台，提供现成的登录组件，几行代码即可接入邮箱密码、魔法链接、社交登录等方案。
 
-注册登录 [Deno](https://deno.com/deploy)，关联 GitHub 上的仓库，一键部署。
+- **官网**：[Clerk](https://clerk.com/)
+- **注意事项**：[Clerk+Next.js 从开发到生产配置全流程与坑点一览](https://blog.ender-wiggin.com/posts/note-clerk-and-next/)
+- **免费额度**：Hobby 套餐，每应用 50,000 月留存用户（MRU）。MRU 指注册至少 24 小时后当月仍回访的用户；超限有 1 个月宽限期
+- **功能特性**：
+  - 免费可用：邮箱/密码、邮箱验证码、魔法链接、设备管理（查看/登出设备）
+  - 社交登录：Google、GitHub 等（Hobby 最多 3 个；官方无微信内置，需自定义 OIDC）
+  - 需 Pro（约 $25/月）：多因素认证（MFA）、短信验证码、Passkeys 等
+  - 官方 SDK 覆盖 React / Next.js / Vue / Node 等主流框架
+
 
 ## 免费站长之路
 
@@ -332,6 +305,45 @@ fetch("https://www.cloudflare.com/cdn-cgi/trace")
 - 用 **Cloudflare Web Analytics** 统一看流量（免费且不耗性能）
 
 </details>
+
+## 免费国家查询
+
+### 1. Country.is（最推荐，极简且开源）
+
+专门用于判断 IP 所属国家的开源免费接口，无须注册 Key，支持 HTTPS 和跨域。
+
+- **接口地址**：`https://api.country.is/`
+- **返回示例**：`{"ip": "66.249.79.69", "country": "US"}`
+
+```javascript
+fetch("https://api.country.is/")
+  .then((res) => res.json())
+  .then((data) => {
+    console.log("用户国家代码:", data.country); // 例如: "CN", "US", "JP"
+  })
+  .catch((err) => console.error("获取失败:", err));
+```
+
+_(注：如果需要城市或经纬度，可以加上参数 `?fields=city,location`)_
+
+---
+
+### 2. Cloudflare Trace（最稳定，几乎无并发限制）
+
+利用 Cloudflare 的边缘节点接口，速度极快且不用担心第三方免费接口的额度限制。它返回的是纯文本，稍微截取一下即可。
+
+- **接口地址**：`https://www.cloudflare.com/cdn-cgi/trace`
+
+```javascript
+fetch("https://www.cloudflare.com/cdn-cgi/trace")
+  .then((res) => res.text())
+  .then((text) => {
+    // 使用正则提取 loc= 后面的两位国家代码
+    const match = text.match(/loc=([A-Z]{2})/);
+    const country = match ? match[1] : null;
+    console.log("用户国家代码:", country);
+  });
+```
 
 ## 网络连通性检测
 
