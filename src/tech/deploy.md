@@ -4,6 +4,21 @@
 DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 :::
 
+## 关闭 Cloudflare IPv6
+
+免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉IPv6。2026年12月17日，国内突然对Cloudflare封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被reset，压根到不了Cloudflare。但是 IPv4 地址可以。
+
+**全站关掉 AAAA（免费也能走 API）：**
+
+1. Cloudflare 右上角头像 → 我的个人资料 → API 令牌 → 创建令牌
+2. 用「编辑区域 DNS」模板，或自定义权限加上 Zone → Zone Settings → Edit，区域选 jasonbai.dpdns.org。
+3. 域名 概述 页右侧复制 区域 ID（Zone ID）。
+4. 本机执行（把两处换成你的）：
+
+```bash
+curl -X PATCH "https://api.cloudflare.com/client/v4/zones/你的ZONE_ID/settings/ipv6" -H "Authorization: Bearer 你的TOKEN" -H "Content-Type: application/json" -d "{\"value\":\"off\"}"
+```
+
 ## 免费部署网页
 
 ### 1. **Github Pages** <Badge text="一般" type="tip"/>
