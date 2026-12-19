@@ -8,6 +8,10 @@ DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 
 免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉 IPv6。2026 年 12 月 17 日，国内突然对 Cloudflare 封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被 reset，压根到不了 Cloudflare。但是 IPv4 地址可以。
 
+站点本身是活的：IPv4 能打开「智子 LIVE」页面。问题发生在 你电脑到 Cloudflare 边缘之前，请求经常根本到不了 CF。
+
+`ERR_CONNECTION_RESET` 对应的是：TCP 建上之后，`TLS ClientHello`（明文 SNI）被中间设备打了伪造 `RST`。刷新多次才成功，是因为 Chrome 双栈会先试 IPv6，失败后再碰 IPv4。
+
 **原因（和网上这两年的情况对得上）：**
 
 你的域名被分到了 Cloudflare 免费套餐那批 .1 任播 IP
