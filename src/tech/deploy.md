@@ -6,7 +6,29 @@ DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 
 ## 关闭 Cloudflare IPv6
 
-免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉IPv6。2026年12月17日，国内突然对Cloudflare封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被reset，压根到不了Cloudflare。但是 IPv4 地址可以。
+免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉 IPv6。2026 年 12 月 17 日，国内突然对 Cloudflare 封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被 reset，压根到不了 Cloudflare。但是 IPv4 地址可以。
+
+**原因（和网上这两年的情况对得上）：**
+
+你的域名被分到了 Cloudflare 免费套餐那批 .1 任播 IP
+
+`104.21.16.1`、`104.21.32.1` 在 V2EX、Cloudflare 社区、国内测速里反复出现：大陆尤其是 `移动` 对这批 IP 屏蔽/干扰最狠。电信往往还行，移动经常 TLS 失败。2026 年 11 月还有测速：移动失败节点远多于电信。
+
+整个 `jasonbai.dpdns.org` 区都解析到同一组 IP，所以 Pages / Workers / R2 自定义域会一起中招。
+
+---
+
+IPv6 上的 SNI RST 更狠
+
+同一域名：IPv6 的 `80` 端口通、`443` TLS 被 RST；`cloudflare.com` 的别的 IPv6 却能握手。这是典型的 按 SNI/目标地址注入 RST，不是源站 `5xx`。
+
+---
+
+默认域名在国内更差
+
+`*.workers.dev` 长期被 DNS 污染；`*.pages.dev` / `*.r2.dev` 也不稳定。所以“所有 Cloudflare 链接都这样”并不奇怪。
+
+---
 
 **全站关掉 AAAA（免费也能走 API）：**
 
@@ -47,7 +69,6 @@ curl -X PATCH "https://api.cloudflare.com/client/v4/zones/你的ZONE_ID/settings
   - 社交登录：Google、GitHub 等（Hobby 最多 3 个；官方无微信内置，需自定义 OIDC）
   - 需 Pro（约 $25/月）：多因素认证（MFA）、短信验证码、Passkeys 等
   - 官方 SDK 覆盖 React / Next.js / Vue / Node 等主流框架
-
 
 ## 免费站长之路
 
