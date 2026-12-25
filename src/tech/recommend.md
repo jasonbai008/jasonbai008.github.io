@@ -40,6 +40,7 @@
 - <a href="https://gitee.com/lubanseven/store/releases/download/v1.0/MifareClassicTool.apk" download="MifareClassicTool">Mifare Classic Tool</a>（门禁卡读写神器）
 - [歌曲宝](https://www.gequbao.com/)
 - [临时邮箱](https://www.linshi-email.com/)
+- [同花顺金融数据API](https://fuyao.aicubes.cn/docs/api-reference/overview/)
 
 ## 浏览器插件
 
@@ -48,3 +49,4 @@
 - [Simple Allow Copy](https://img.chajianxw.com/chajian/www.chajianxw.com_aefehdhdciieocakfobpaaolhipkcpgc.zip)（允许复制）
 - [GoFullpage](https://img.chajianxw.com/chajian/www.chajianxw.com_fdpohaocaechififmbbbbbknoalclacl.zip)（截屏）
 - [沉浸式翻译](https://immersivetranslate.cn/)
+- [boss-helper](https://chromewebstore.google.com/detail/boss-helper/ogkmgjbagackkdlcibcailacnncgonbn?utm_source=ext_review_context_menu)

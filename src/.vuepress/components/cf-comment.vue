@@ -366,9 +366,9 @@ textarea:disabled {
 }
 
 .nickname {
-  font-weight: 600;
-  font-size: 1rem;
-  color: #303133;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #909399;
 }
 
 .wechat-tag {
@@ -389,7 +389,7 @@ textarea:disabled {
 .message-content {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #606266;
+  color: #303133;
   word-break: break-all;
   white-space: pre-wrap;
   text-align: justify;

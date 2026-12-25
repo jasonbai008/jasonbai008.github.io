@@ -4,37 +4,47 @@
 DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 :::
 
+## 免费部署网页
+
+### 1. **Github Pages**
+
+将网站代码托管到 Github 仓库，开启 Pages 服务，即可实现免费的 https 网站。**微信内可直接打开**。
+
+### 2. **Netlify Pages**
+
+注册登录 [Netlify](https://www.netlify.com/)，新建 Site，选择 GitHub，选择对应的仓库，点击 Deploy。**微信内可直接打开**。
+
+### 3. **Cloudflare Pages**
+
+注册并登录 [Cloudflare](https://www.cloudflare-cn.com/)，新建 Pages，关联自己的 Github 仓库，仓库更新后，Pages 也会自动更新，非常方便。**但需要绑定自己的域名，才能在国内顺利打开。** 如果打不开，还需要关闭IPv6。如下文所述。
+
+### 4. **Vercel Pages**
+
+注册并登录 [Vercel](https://vercel.com/)，新建项目，关联自己的 Github 仓库，仓库更新后，Vercel 也会自动更新，非常方便。**但需要绑定自己的域名，才能在国内顺利打开。**
+
 ## 关闭 Cloudflare IPv6
 
-免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉 IPv6。2026 年 12 月 17 日，国内突然对 Cloudflare 封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被 reset，压根到不了 Cloudflare。但是 IPv4 地址可以。
-
-站点本身是活的：IPv4 能打开「智子 LIVE」页面。问题发生在 你电脑到 Cloudflare 边缘之前，请求经常根本到不了 CF。
+免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉 IPv6。**2026 年 12 月 17 日，国内突然对 Cloudflare 封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被 reset，压根到不了 Cloudflare。但是 IPv4 地址可以。**
 
 `ERR_CONNECTION_RESET` 对应的是：TCP 建上之后，`TLS ClientHello`（明文 SNI）被中间设备打了伪造 `RST`。刷新多次才成功，是因为 Chrome 双栈会先试 IPv6，失败后再碰 IPv4。
 
-**原因（和网上这两年的情况对得上）：**
+**原因：**
 
-你的域名被分到了 Cloudflare 免费套餐那批 .1 任播 IP
+域名被分到了 Cloudflare 免费套餐那批IP `104.21.16.1`、`104.21.32.1` 在 V2EX、Cloudflare 社区、国内测速里反复出现：大陆尤其是 `移动` 对这批 IP 屏蔽/干扰最狠。
 
-`104.21.16.1`、`104.21.32.1` 在 V2EX、Cloudflare 社区、国内测速里反复出现：大陆尤其是 `移动` 对这批 IP 屏蔽/干扰最狠。电信往往还行，移动经常 TLS 失败。2026 年 11 月还有测速：移动失败节点远多于电信。
-
-整个 `jasonbai.dpdns.org` 区都解析到同一组 IP，所以 Pages / Workers / R2 自定义域会一起中招。
-
----
-
-IPv6 上的 SNI RST 更狠
+**IPv6 上的 SNI RST 更狠**
 
 同一域名：IPv6 的 `80` 端口通、`443` TLS 被 RST；`cloudflare.com` 的别的 IPv6 却能握手。这是典型的 按 SNI/目标地址注入 RST，不是源站 `5xx`。
 
 ---
 
-默认域名在国内更差
+**默认域名在国内更差**
 
-`*.workers.dev` 长期被 DNS 污染；`*.pages.dev` / `*.r2.dev` 也不稳定。所以“所有 Cloudflare 链接都这样”并不奇怪。
+`*.workers.dev` 长期被 DNS 污染；`*.pages.dev` / `*.r2.dev` 也不稳定。
 
 ---
 
-**全站关掉 AAAA（免费也能走 API）：**
+**全站关掉 AAAA：**
 
 1. Cloudflare 右上角头像 → 我的个人资料 → API 令牌 → 创建令牌
 2. 用「编辑区域 DNS」模板，或自定义权限加上 Zone → Zone Settings → Edit，区域选 jasonbai.dpdns.org。
@@ -44,20 +54,6 @@ IPv6 上的 SNI RST 更狠
 ```bash
 curl -X PATCH "https://api.cloudflare.com/client/v4/zones/你的ZONE_ID/settings/ipv6" -H "Authorization: Bearer 你的TOKEN" -H "Content-Type: application/json" -d "{\"value\":\"off\"}"
 ```
-
-## 免费部署网页
-
-### 1. **Github Pages** <Badge text="一般" type="tip"/>
-
-将网站代码托管到 Github 仓库，开启 Pages 服务，即可实现免费的 https 网站。**微信内可直接打开**。
-
-### 2. **Netlify Pages** <Badge text="推荐" type="tip"/>
-
-注册登录 [Netlify](https://www.netlify.com/)，新建 Site，选择 GitHub，选择对应的仓库，点击 Deploy。**微信内可直接打开**。
-
-### 3. **Cloudflare Pages** <Badge text="推荐" type="tip"/>
-
-注册并登录 [Cloudflare](https://www.cloudflare-cn.com/)，新建 Pages，关联自己的 Github 仓库，仓库更新后，Pages 也会自动更新，非常方便。但需要**绑定自己的域名**，才能在国内顺利打开。
 
 ## 免费登录认证
 
@@ -383,39 +379,6 @@ fetch("https://www.cloudflare.com/cdn-cgi/trace")
     const country = match ? match[1] : null;
     console.log("用户国家代码:", country);
   });
-```
-
-## 网络连通性检测
-
-```js
-/* URL check */
-/**
- * 检查指定 URL 的连通性
- * @param {string} url - 待检查的网址
- * @param {HTMLElement} dot - 状态指示灯元素
- */
-async function checkUrl(url, dot) {
-  // 1. 设置指示灯样式为“检测中”状态
-  dot.className = "dot checking";
-  // 2. 创建 AbortController 用于手动中止 fetch 请求（实现超时控制）
-  const ctrl = new AbortController();
-  // 3. 设置 6 秒超时：如果 6 秒内没有响应，则中止请求
-  const tid = setTimeout(() => ctrl.abort(), 6000);
-  try {
-    // 4. 发起 fetch 请求
-    // mode: "no-cors" 允许跨域请求但会返回一个“不透明(opaque)”的响应
-    // 这意味着你无法读取响应体、状态码或响应头，但能确认服务器是否响应
-    await fetch(url, { mode: "no-cors", signal: ctrl.signal });
-    // 5. 如果 fetch 成功完成（即使返回的是 404 或 500 错误，在 no-cors 模式下也会 resolve）
-    dot.className = "dot ok";
-  } catch {
-    // 6. 如果发生网络错误（如 DNS 解析失败、连接被拒绝）或请求被超时中止，则标记为失败
-    dot.className = "dot fail";
-  } finally {
-    // 7. 无论请求结果如何，清除定时器以释放资源
-    clearTimeout(tid);
-  }
-}
 ```
 
 ## 使用 shell 脚本部署网站

@@ -11,11 +11,11 @@
 
 ## 节点网站
 
-- [https://github.com/free-nodes/v2rayfree](https://github.com/free-nodes/v2rayfree)
+- [https://github.com/free-nodes/v2rayfree](https://github.com/free-nodes/v2rayfree) 已失效
 
 ## 订阅地址
 
-- [https://fq.jasonbai.dpdns.org](https://fq.jasonbai.dpdns.org)
+- [https://fq.jasonbai.dpdns.org](https://fq.jasonbai.dpdns.org) 已失效
 <!-- - [https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub](https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub) -->
 
 ## 移动端教程

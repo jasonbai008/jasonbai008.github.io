@@ -31,7 +31,7 @@ Windows 10 和 11 都自带。**Win + Alt + R** 即可开始或停止录制。�
 
 快捷键：设置 > 热键，给「开始录制 / 停止录制」设一组键，避免录到 OBS 窗口本身。
 
-### 3. 缩放插件（教程里放大鼠标附近）
+### 3. 缩放插件
 
 跟 OBS 搭配，把鼠标周围放大，适合代码、菜单这种小字。常用免费插件：[obs-zoom-to-mouse](https://github.com/BlankSourceCode/obs-zoom-to-mouse)
 
@@ -44,7 +44,7 @@ Windows 10 和 11 都自带。**Win + Alt + R** 即可开始或停止录制。�
 
 ## 下载 YouTube 视频
 
-[https://youtube.iiilab.com](https://youtube.iiilab.com/)
+[https://genyoutube.online/zh-cn2](https://genyoutube.online/zh-cn2/)
 
 ## 搜索替代
 
