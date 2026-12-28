@@ -44,7 +44,8 @@ Windows 10 和 11 都自带。**Win + Alt + R** 即可开始或停止录制。�
 
 ## 下载 YouTube 视频
 
-[https://genyoutube.online/zh-cn2](https://genyoutube.online/zh-cn2/)
+- [https://youtube.iiilab.com/](https://youtube.iiilab.com/)
+- [https://genyoutube.online/zh-cn2](https://genyoutube.online/zh-cn2/)
 
 ## 搜索替代
 
