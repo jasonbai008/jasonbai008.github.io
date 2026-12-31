@@ -22,11 +22,9 @@ DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 
 注册并登录 [Vercel](https://vercel.com/)，新建项目，关联自己的 Github 仓库，仓库更新后，Vercel 也会自动更新，非常方便。**但需要绑定自己的域名，才能在国内顺利打开。**
 
-## 关闭 Cloudflare IPv6
+## Cloudflare 关闭 IPv6
 
-免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉 IPv6。**2026 年 12 月 17 日，国内突然对 Cloudflare 封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被 reset，压根到不了 Cloudflare。但是 IPv4 地址可以。**
-
-`ERR_CONNECTION_RESET` 对应的是：TCP 建上之后，`TLS ClientHello`（明文 SNI）被中间设备打了伪造 `RST`。刷新多次才成功，是因为 Chrome 双栈会先试 IPv6，失败后再碰 IPv4。
+**2026 年 12 月 17 日，国内突然对 Cloudflare 封锁升级，直接导致各种功能都无法连接。绑定自定义域名也打不开。因为所有请求直接被 reset，压根到不了 Cloudflare。但是 IPv4 地址可以。** 免费用户无法通过在页面上的开关关掉，但是可以通过发请求的方式关掉 IPv6。
 
 **原因：**
 
@@ -38,16 +36,10 @@ DpDNS 免费域名 + 大善人 Cloudflare = 零成本建站！
 
 ---
 
-**默认域名在国内更差**
-
-`*.workers.dev` 长期被 DNS 污染；`*.pages.dev` / `*.r2.dev` 也不稳定。
-
----
-
 **全站关掉 AAAA：**
 
 1. Cloudflare 右上角头像 → 我的个人资料 → API 令牌 → 创建令牌
-2. 用「编辑区域 DNS」模板，或自定义权限加上 Zone → Zone Settings → Edit，区域选 jasonbai.dpdns.org。
+2. 用「编辑区域 DNS」模板，或自定义权限加上 Zone → Zone Settings → Edit，区域选你的域名。
 3. 域名 概述 页右侧复制 区域 ID（Zone ID）。
 4. 本机执行（把两处换成你的）：
 
